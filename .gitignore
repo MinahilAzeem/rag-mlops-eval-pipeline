@@ -15,6 +15,7 @@ __pycache__/
 
 # Runtime state
 data/app.db
+mlflow.db
 data/uploads/
 data/monitor_uploads/
 data/rollback_uploads/

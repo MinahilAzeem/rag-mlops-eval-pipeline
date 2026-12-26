@@ -2,8 +2,8 @@
   "requirements_install": "passed; all pinned requirements were already satisfied",
   "pytest": "passed; 33 passed, 1 existing Starlette/httpx deprecation warning",
   "evaluation_gate": "passed; baseline correctness 0.90 and groundedness 0.95",
-  "dependency_audit_install": "blocked; pip-audit could not be downloaded because this sandbox denied access to pypi.org",
-  "dependency_audit": "not run; pip-audit was unavailable after the blocked installation",
+  "dependency_audit_install": "passed; pip-audit 2.10.1 installed in the isolated environment",
+  "dependency_audit": "completed; one unresolved transitive finding: pillow 13.0.0, CVE-2026-137940; pip-audit --fix made no change and reported no available fix version",
   "workflow_upload_artifact": "not applicable locally; this is performed by GitHub Actions",
   "docker_build": "not part of the current CI workflow and not executed"
 }
