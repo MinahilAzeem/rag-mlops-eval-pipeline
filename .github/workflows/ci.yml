@@ -22,4 +22,4 @@ jobs:
           name: module9-reports
           path: reports/
       - name: Dependency vulnerability check
-        run: pip-audit || true
+        run: pip install pip-audit && pip-audit

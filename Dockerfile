@@ -5,6 +5,7 @@ ENV PYTHONUNBUFFERED=1
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY aiapi ./aiapi
+COPY orbitops ./orbitops
 COPY data/docs ./data/docs
 RUN useradd --create-home appuser && mkdir -p data/uploads && chown -R appuser /app
 USER appuser
