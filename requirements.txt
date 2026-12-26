@@ -1,14 +1,14 @@
-fastapi>=0.110
-uvicorn>=0.29
-pydantic>=2.6
-pydantic-settings>=2.2
-sqlmodel>=0.0.16
-python-multipart>=0.0.9
-PyJWT>=2.8
-httpx>=0.27
-pytest>=8.0
+fastapi==0.168.3
+uvicorn==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+sqlmodel==0.0.51
+python-multipart==0.0.36
+PyJWT==2.15.1
+httpx==0.29.0
+pytest==9.2.0
 # openai>=1.40   # only needed when LLM_PROVIDER=azure
-mlflow>=3.19,<4
-pandas>=3.1
-scikit-learn>=1.10
-PyYAML>=6.0
+mlflow==3.19.0
+pandas==3.1.2
+scikit-learn==1.10.0
+PyYAML==6.0.5

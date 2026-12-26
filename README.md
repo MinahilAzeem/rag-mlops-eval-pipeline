@@ -7,6 +7,7 @@ This project extends the completed Orbit Docs FastAPI service with a local, repr
 - The original 30 Module 8 API tests, unchanged, plus three Module 9 tests.
 - `/health`, `/v1/questions`, `/v1/version`, and `/v1/metrics` runtime checks.
 - Twenty fixed golden cases in `eval/golden_cases.jsonl` and thresholds in `eval/thresholds.json`.
+- Independent threshold explanations in `eval/threshold_rationale.md`.
 - `evaluate_module9.py`, which returns exit code 1 when the release gate fails.
 - `run_experiments.py`, which creates two actual local MLflow runs and an experiment comparison.
 - `run_monitoring_demo.py`, which performs 30 API requests, calculates error rate/P95, triggers an alert, and demonstrates PSI drift.
@@ -35,7 +36,7 @@ MLflow stores the two local runs in `mlruns/`. Generated reports and MLflow stat
 
 ## Concepts in simple terms
 
-The baseline is the known-good version. A candidate is evaluated against the same fixed questions. Correctness checks expected facts; groundedness checks that the answer cites the relevant Orbit Docs file. The release gate is a blocking check: a candidate below the thresholds exits non-zero. Telemetry records a request ID, status, latency, and version labels without logging question text or credentials. Monitoring aggregates those records into error rate and P95 latency. PSI compares two input distributions and raises a drift signal when they differ materially. Rollback selects the known-good baseline after a failed gate and then runs health and answer recovery checks.
+The baseline is the known-good version. A candidate is evaluated against the same fixed questions using the real `candidate` provider configuration, which intentionally represents a degraded local model version. Correctness checks expected facts; groundedness checks that the answer cites the relevant Orbit Docs file. The release gate is a blocking check: a candidate below the thresholds exits non-zero. Telemetry records a request ID, status, latency, and version labels without logging question text or credentials. Monitoring aggregates those records into error rate and P95 latency. PSI compares two input distributions and raises a drift signal when they differ materially. Rollback selects the known-good baseline after a failed gate and then runs health and answer recovery checks.
 
 ## Submission note
 

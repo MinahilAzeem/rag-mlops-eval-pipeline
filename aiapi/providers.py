@@ -26,6 +26,18 @@ class MockProvider:
         return f"Based on {passages[0].source}: {first[:300]}"  # short grounded answer
 
 
+class CandidateMockProvider(MockProvider):
+    """A reproducible candidate model variant with an intentional answer regression."""
+
+    name = "mock-candidate"
+
+    def complete(self, question: str, passages: list[Passage]) -> str:
+        answer = super().complete(question, passages)
+        if "annual leave" in question.lower() or "notice" in question.lower():
+            return answer.replace("24 days", "20 days").replace("3 days of notice", "1 day of notice")
+        return answer
+
+
 class AzureProvider:
     """A real model through Azure OpenAI (needs AZURE_OPENAI_* settings). Not used by the tests."""
 
@@ -61,4 +73,6 @@ def build_provider(settings: Settings) -> Provider:
     """Choose the provider from settings (one switch for the whole app)."""
     if settings.llm_provider == "azure":
         return AzureProvider(settings)  # real model
+    if settings.llm_provider == "candidate":
+        return CandidateMockProvider()
     return MockProvider()  # default: offline

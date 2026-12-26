@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import hashlib
 import subprocess
 import sys
 from pathlib import Path
@@ -16,10 +17,14 @@ def run_variant(root: Path, candidate: bool) -> tuple[dict, str]:
         command.append("--candidate")
     result = subprocess.run(command, cwd=root, text=True, capture_output=True)
     data = json.loads(report.read_text())
+    dataset_sha256 = hashlib.sha256((root / "eval" / "golden_cases.jsonl").read_bytes()).hexdigest()
+    code_files = [root / "aiapi" / "providers.py", root / "orbitops" / "evaluation.py", root / "evaluate_module9.py"]
+    code_sha256 = hashlib.sha256(b"".join(path.read_bytes() for path in code_files)).hexdigest()
     run_id = track_run("candidate" if candidate else "baseline",
-                       {"code_version": "candidate-v1.1.0" if candidate else "baseline-v1.0.0",
-                        "dataset_version": "orbit-docs-v1", "model_version": "mock-model-v1",
-                        "prompt_version": "orbit-prompt-v1"},
+                        {"code_version": "candidate-v1.1.0" if candidate else "baseline-v1.0.0",
+                         "dataset_version": "orbit-docs-v1", "model_version": "mock-candidate-v2" if candidate else "mock-model-v1",
+                        "prompt_version": "orbit-prompt-v1", "dataset_sha256": dataset_sha256,
+                        "code_sha256": code_sha256},
                        {"correctness": data["correctness"], "groundedness": data["groundedness"],
                         "refusal_accuracy": data["refusal_accuracy"]}, data, root / "reports" / "mlflow_artifacts")
     data["mlflow_run_id"] = run_id

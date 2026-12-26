@@ -20,12 +20,13 @@ def main() -> int:
     cases = load_cases(root / "eval" / "golden_cases.jsonl")
     thresholds = json.loads((root / "eval" / "thresholds.json").read_text())
     settings = get_settings()
+    if args.candidate:
+        settings = settings.model_copy(update={"llm_provider": "candidate", "model_version": "mock-candidate-v2",
+                                               "code_version": "module9-candidate-v1.1.0"})
     passages = load_passages(settings.docs_dir)
-    provider = MockProvider()
+    provider = __import__("aiapi.providers", fromlist=["build_provider"]).build_provider(settings)
     def answer(question: str) -> str:
         found = search(question, passages)
-        if args.candidate and question.startswith("How many days of paid annual leave"):
-            return "Candidate regression: 20 days."
         return provider.complete(question, found)
     report = evaluate_cases(cases, settings.docs_dir, answer)
     report["candidate"] = args.candidate

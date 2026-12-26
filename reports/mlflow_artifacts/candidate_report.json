@@ -1,7 +1,7 @@
 {
   "cases": 20,
-  "correctness": 0.85,
-  "groundedness": 0.9,
+  "correctness": 0.8,
+  "groundedness": 0.95,
   "refusal_accuracy": 1.0,
   "retrieval_hit_at_k": 1.0,
   "schema_valid": 1.0,
@@ -9,17 +9,17 @@
     {
       "id": "C01",
       "correct": false,
-      "grounded": false,
+      "grounded": true,
       "refused": false,
-      "answer": "Candidate regression: 20 days.",
+      "answer": "Based on leave_policy.md: ## Annual Leave Every full-time employee receives 20 days of paid annual leave per calendar year. Part-time employees receive leave in proportion to their contracted hours. Leave accrues monthly, so a person who joins in July receives 12 days for the first year.",
       "source_ok": true
     },
     {
       "id": "C02",
-      "correct": true,
+      "correct": false,
       "grounded": true,
       "refused": false,
-      "answer": "Based on leave_policy.md: ## How to Request Leave Requests of 5 working days or fewer need at least 3 days of notice. Requests longer than 5 working days must be submitted at least 14 days in advance. All requests are made in the HR portal and approved by the line manager within 2 working days.",
+      "answer": "Based on leave_policy.md: ## How to Request Leave Requests of 5 working days or fewer need at least 1 day of notice. Requests longer than 5 working days must be submitted at least 14 days in advance. All requests are made in the HR portal and approved by the line manager within 2 working days.",
       "source_ok": true
     },
     {
@@ -169,7 +169,7 @@
   ],
   "candidate": true,
   "thresholds": {
-    "correctness": 0.9,
+    "correctness": 0.85,
     "groundedness": 0.9,
     "refusal_accuracy": 1.0,
     "retrieval_hit_at_k": 0.9,
@@ -178,6 +178,6 @@
   },
   "passed": false,
   "failures": [
-    "correctness=0.85 below 0.9"
+    "correctness=0.8 below 0.85"
   ]
 }
