@@ -1,0 +1,23 @@
+{
+  "requests": {
+    "requests": 30,
+    "errors": 4,
+    "error_rate": 0.13333333333333333,
+    "p95_latency_ms": 19.893,
+    "status_counts": {
+      "201": 26,
+      "422": 4
+    }
+  },
+  "alert": {
+    "triggered": true,
+    "reasons": [
+      "error_rate"
+    ]
+  },
+  "input_drift": {
+    "psi": 30.578000904422353,
+    "threshold": 0.2,
+    "triggered": true
+  }
+}

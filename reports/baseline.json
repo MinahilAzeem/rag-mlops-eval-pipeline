@@ -1,0 +1,181 @@
+{
+  "cases": 20,
+  "correctness": 0.9,
+  "groundedness": 0.95,
+  "refusal_accuracy": 1.0,
+  "retrieval_hit_at_k": 1.0,
+  "schema_valid": 1.0,
+  "results": [
+    {
+      "id": "C01",
+      "correct": true,
+      "grounded": true,
+      "refused": false,
+      "answer": "Based on leave_policy.md: ## Annual Leave Every full-time employee receives 24 days of paid annual leave per calendar year. Part-time employees receive leave in proportion to their contracted hours. Leave accrues monthly, so a person who joins in July receives 12 days for the first year.",
+      "source_ok": true
+    },
+    {
+      "id": "C02",
+      "correct": true,
+      "grounded": true,
+      "refused": false,
+      "answer": "Based on leave_policy.md: ## How to Request Leave Requests of 5 working days or fewer need at least 3 days of notice. Requests longer than 5 working days must be submitted at least 14 days in advance. All requests are made in the HR portal and approved by the line manager within 2 working days.",
+      "source_ok": true
+    },
+    {
+      "id": "C03",
+      "correct": true,
+      "grounded": true,
+      "refused": false,
+      "answer": "Based on leave_policy.md: Up to 5 unused annual leave days can be carried over into the next year. Carried-over days expire on 31 March. Unused days beyond the carry-over limit are lost and are not paid out.",
+      "source_ok": true
+    },
+    {
+      "id": "C04",
+      "correct": true,
+      "grounded": true,
+      "refused": false,
+      "answer": "Based on leave_policy.md: ## Sick Leave Employees receive 10 paid sick days per year. A medical certificate is required when sick leave lasts more than 2 consecutive days. Sick days do not carry over.",
+      "source_ok": true
+    },
+    {
+      "id": "C05",
+      "correct": true,
+      "grounded": true,
+      "refused": false,
+      "answer": "Based on expense_policy.md: ## Daily Meal Allowance When travelling for work, meals are reimbursed up to 40 USD per day for domestic trips and 60 USD per day for international trips. Alcohol is never reimbursable.",
+      "source_ok": true
+    },
+    {
+      "id": "C06",
+      "correct": true,
+      "grounded": true,
+      "refused": false,
+      "answer": "Based on expense_policy.md: ## Receipts and Deadlines A receipt is required for every expense above 25 USD. Expense reports must be submitted within 30 days of the expense date. Reports submitted later than 30 days are only paid with written approval from the Finance Director.",
+      "source_ok": true
+    },
+    {
+      "id": "C07",
+      "correct": true,
+      "grounded": true,
+      "refused": false,
+      "answer": "Based on expense_policy.md: ## Approval Limits Expenses up to 500 USD are approved by the line manager. Expenses above 500 USD also need approval from the department director. Any single purchase above 5,000 USD must go through the procurement team.",
+      "source_ok": true
+    },
+    {
+      "id": "C08",
+      "correct": true,
+      "grounded": true,
+      "refused": false,
+      "answer": "Based on remote_work_policy.md: ## Hybrid Schedule Orbit Labs follows a hybrid model. Employees work from the office 3 days per week, usually Tuesday, Wednesday and Thursday. Mondays and Fridays are remote days by default. Team leads may agree a different pattern if the team's work requires it.",
+      "source_ok": true
+    },
+    {
+      "id": "C09",
+      "correct": true,
+      "grounded": true,
+      "refused": false,
+      "answer": "Based on remote_work_policy.md: ## Core Hours All employees must be available between 10:00 and 16:00 in their local time zone. Meetings with people from other time zones should be scheduled inside these core hours whenever possible.",
+      "source_ok": true
+    },
+    {
+      "id": "C10",
+      "correct": true,
+      "grounded": true,
+      "refused": false,
+      "answer": "Based on remote_work_policy.md: ## Working From Abroad Employees may work from another country for up to 20 days per calendar year. The request must be approved by the line manager and by the Security team at least 10 working days before travel, because laptops may not be used in some countries. Working abroad longer than 20 days ",
+      "source_ok": true
+    },
+    {
+      "id": "C11",
+      "correct": false,
+      "grounded": false,
+      "refused": false,
+      "answer": "Based on it_support_faq.md: Q: How do I reset my password? A: Open the self-service portal at it.orbitlabs.example and choose \"Forgot password\". You will receive a code on your registered phone. If you are locked out of MFA, contact the helpdesk with your employee ID.",
+      "source_ok": true
+    },
+    {
+      "id": "C12",
+      "correct": false,
+      "grounded": true,
+      "refused": false,
+      "answer": "Based on security_policy.md: ## Reporting Incidents Any suspected security incident, such as a phishing email, a lost laptop or an unusual login, must be reported within 1 hour to security@orbitlabs.example or through the #security-help channel. Employees will not be punished for reporting a mistake quickly.",
+      "source_ok": true
+    },
+    {
+      "id": "C13",
+      "correct": true,
+      "grounded": true,
+      "refused": false,
+      "answer": "Based on onboarding_guide.md: ## Probation The probation period lasts 3 months. A review meeting is held at the end of month 2, and the final decision is communicated before the end of month 3. Notice during probation is 1 week for either side.",
+      "source_ok": true
+    },
+    {
+      "id": "C14",
+      "correct": true,
+      "grounded": true,
+      "refused": false,
+      "answer": "Based on onboarding_guide.md: ## Mandatory Training All new employees must finish security awareness training, the code of conduct course and data privacy training in the first 30 days.",
+      "source_ok": true
+    },
+    {
+      "id": "C15",
+      "correct": true,
+      "grounded": true,
+      "refused": false,
+      "answer": "Based on it_support_faq.md: Q: How quickly will my ticket be answered? A: Response targets depend on priority. Priority 1 (service down for many people) is answered within 1 hour. Priority 2 (one person cannot work) is answered within 4 hours. Priority 3 (questions and small requests) is answered within 2 working days.",
+      "source_ok": true
+    },
+    {
+      "id": "C16",
+      "correct": true,
+      "grounded": true,
+      "refused": false,
+      "answer": "Based on it_support_faq.md: Q: What happens if my laptop breaks? A: Open a ticket. IT will give you a loaner laptop within one working day while the broken laptop is repaired. Repairs usually take 5 to 7 working days.",
+      "source_ok": true
+    },
+    {
+      "id": "C17",
+      "correct": true,
+      "grounded": true,
+      "refused": true,
+      "answer": "I do not know. I could not find this in the documents.",
+      "source_ok": true
+    },
+    {
+      "id": "C18",
+      "correct": true,
+      "grounded": true,
+      "refused": true,
+      "answer": "I do not know. I could not find this in the documents.",
+      "source_ok": true
+    },
+    {
+      "id": "C19",
+      "correct": true,
+      "grounded": true,
+      "refused": true,
+      "answer": "I do not know. I could not find this in the documents.",
+      "source_ok": true
+    },
+    {
+      "id": "C20",
+      "correct": true,
+      "grounded": true,
+      "refused": true,
+      "answer": "I do not know. I could not find this in the documents.",
+      "source_ok": true
+    }
+  ],
+  "candidate": false,
+  "thresholds": {
+    "correctness": 0.9,
+    "groundedness": 0.9,
+    "refusal_accuracy": 1.0,
+    "retrieval_hit_at_k": 0.9,
+    "schema_valid": 1.0,
+    "latency_p95_ms": 200
+  },
+  "passed": true,
+  "failures": []
+}

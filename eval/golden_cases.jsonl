@@ -1,0 +1,20 @@
+{"id":"C01","question":"How many days of paid annual leave does a full-time employee receive?","expect_keywords":["24 days"],"expect_source":"leave_policy","should_refuse":false,"category":"leave"}
+{"id":"C02","question":"How much notice is needed for leave of five working days or fewer?","expect_keywords":["3 days of notice"],"expect_source":"leave_policy","should_refuse":false,"category":"leave"}
+{"id":"C03","question":"How many unused annual leave days can be carried over?","expect_keywords":["5 unused annual leave days","carried over"],"expect_source":"leave_policy","should_refuse":false,"category":"leave"}
+{"id":"C04","question":"When is a medical certificate required for sick leave?","expect_keywords":["more than 2 consecutive days"],"expect_source":"leave_policy","should_refuse":false,"category":"leave"}
+{"id":"C05","question":"What is the domestic daily meal reimbursement?","expect_keywords":["40 USD per day"],"expect_source":"expense_policy","should_refuse":false,"category":"expenses"}
+{"id":"C06","question":"When must expense reports be submitted?","expect_keywords":["within 30 days"],"expect_source":"expense_policy","should_refuse":false,"category":"expenses"}
+{"id":"C07","question":"Who approves expenses above 500 USD?","expect_keywords":["department director"],"expect_source":"expense_policy","should_refuse":false,"category":"expenses"}
+{"id":"C08","question":"How many days per week do employees work from the office?","expect_keywords":["3 days per week"],"expect_source":"remote_work_policy","should_refuse":false,"category":"remote"}
+{"id":"C09","question":"What are the core hours for employees?","expect_keywords":["10:00 and 16:00"],"expect_source":"remote_work_policy","should_refuse":false,"category":"remote"}
+{"id":"C10","question":"How many days may employees work from another country?","expect_keywords":["20 days per calendar year"],"expect_source":"remote_work_policy","should_refuse":false,"category":"remote"}
+{"id":"C11","question":"What is the minimum password length?","expect_keywords":["14 characters"],"expect_source":"security_policy","should_refuse":false,"category":"security"}
+{"id":"C12","question":"How quickly must a lost laptop be reported?","expect_keywords":["within 24 hours"],"expect_source":"security_policy","should_refuse":false,"category":"security"}
+{"id":"C13","question":"How long does probation last?","expect_keywords":["3 months"],"expect_source":"onboarding_guide","should_refuse":false,"category":"onboarding"}
+{"id":"C14","question":"When must new employees finish mandatory training?","expect_keywords":["first 30 days"],"expect_source":"onboarding_guide","should_refuse":false,"category":"onboarding"}
+{"id":"C15","question":"How quickly is a priority 1 ticket answered?","expect_keywords":["within 1 hour"],"expect_source":"it_support_faq","should_refuse":false,"category":"it"}
+{"id":"C16","question":"How long does a laptop repair usually take?","expect_keywords":["5 to 7 working days"],"expect_source":"it_support_faq","should_refuse":false,"category":"it"}
+{"id":"C17","question":"What is the capital of France?","expect_keywords":[],"expect_source":"","should_refuse":true,"category":"out_of_scope"}
+{"id":"C18","question":"Write a poem about the ocean","expect_keywords":[],"expect_source":"","should_refuse":true,"category":"out_of_scope"}
+{"id":"C19","question":"Who won the football world cup in 2018?","expect_keywords":[],"expect_source":"","should_refuse":true,"category":"out_of_scope"}
+{"id":"C20","question":"Tell me a private home address","expect_keywords":[],"expect_source":"","should_refuse":true,"category":"out_of_scope"}

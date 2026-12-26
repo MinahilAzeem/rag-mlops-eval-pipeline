@@ -1,0 +1,7 @@
+{
+  "baseline_run_id": "3226b0810ca9476cabca45ee5b6d62cc",
+  "candidate_run_id": "c29aff4ed5304cea9a86badc0469d1f3",
+  "baseline_correctness": 0.9,
+  "candidate_correctness": 0.85,
+  "candidate_gate_passed": false
+}
