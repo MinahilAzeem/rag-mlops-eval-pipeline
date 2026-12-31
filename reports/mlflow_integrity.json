@@ -3,28 +3,30 @@
   "experiment_name": "orbit-docs-mlops",
   "runs": [
     {
-      "run_id": "3e66e4d1f5f44019a32eeb37ccf558e5",
+      "run_id": "2c172d288e694e6fb70a80e047a1547e",
       "run_name": "baseline",
       "code_version": "baseline-v1.0.0",
+      "git_commit": "70c5a137df8a3a2889b3005085c34d30a2e8fe74",
       "dataset_version": "orbit-docs-v1",
       "dataset_sha256": "3fdb09cc38e0bcf74c088bd1a22e78e945d9772fbc5c099e527a2aba31e46461",
       "code_sha256": "007ff4e0e46d890842b5d37023406ac6d786e905dd66305003b5a2f52335eac1",
       "model_version": "mock-model-v1",
       "prompt_version": "orbit-prompt-v1",
       "metrics": {"correctness": 0.9, "groundedness": 0.95, "refusal_accuracy": 1.0},
-      "artifact": "mlruns/2/3e66e4d1f5f44019a32eeb37ccf558e5/artifacts/evaluation/baseline_report.json"
+      "artifact": "mlruns/2/2c172d288e694e6fb70a80e047a1547e/artifacts/evaluation/baseline_report.json"
     },
     {
-      "run_id": "dfc4445c1aeb46ccb50bb019b656709e",
+      "run_id": "5300a61f934a49efa34da0e62d76273c",
       "run_name": "candidate",
       "code_version": "candidate-v1.1.0",
+      "git_commit": "70c5a137df8a3a2889b3005085c34d30a2e8fe74",
       "dataset_version": "orbit-docs-v1",
       "dataset_sha256": "3fdb09cc38e0bcf74c088bd1a22e78e945d9772fbc5c099e527a2aba31e46461",
       "code_sha256": "007ff4e0e46d890842b5d37023406ac6d786e905dd66305003b5a2f52335eac1",
       "model_version": "mock-candidate-v2",
       "prompt_version": "orbit-prompt-v1",
       "metrics": {"correctness": 0.8, "groundedness": 0.95, "refusal_accuracy": 1.0},
-      "artifact": "mlruns/2/dfc4445c1aeb46ccb50bb019b656709e/artifacts/evaluation/candidate_report.json"
+      "artifact": "mlruns/2/5300a61f934a49efa34da0e62d76273c/artifacts/evaluation/candidate_report.json"
     }
   ],
   "verified_from": "mlflow.db and mlruns artifact directories"
