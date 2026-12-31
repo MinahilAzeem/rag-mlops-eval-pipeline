@@ -57,26 +57,7 @@ The SQLite tracking database and application databases are local runtime state a
 
 The thresholds are fixed before evaluation in `eval/thresholds.json` and justified in `eval/threshold_rationale.md`. The audited baseline passes with correctness `0.90` and groundedness `0.95`. The genuine candidate scores correctness `0.80`, so the same gate rejects it with exit code `1`. The monitoring simulation records 30 requests, 4 validation errors, an error rate of `0.1333`, P95 latency, a triggered alert, and PSI drift above the `0.2` threshold.
 
-## Screenshot checklist
-
-The repository already contains actual captures in `evidence/`. If fresh screenshots are needed, capture:
-
-1. `screenshots/swagger_ui.png` — Swagger endpoint list.
-2. `screenshots/swagger_health_200.png` — successful `/health` request.
-3. `screenshots/mlflow_run_comparison.png` — baseline/candidate runs and metrics.
-4. `screenshots/release_gate_pass.png` — passing baseline gate.
-5. `screenshots/release_gate_fail.png` — blocked candidate gate.
-6. `screenshots/monitoring_alert_drift.png` — 30 requests, alert, and PSI drift.
-7. `screenshots/rollback_recovery.png` — recovery checks after rollback.
-8. `screenshots/pytest_results.png` — terminal showing the complete test suite.
-
-## Suggested repository names
-
-- `orbit-docs-mlops`
-- `orbit-docs-ai-platform`
-- `orbit-docs-llmops-reference`
-- `orbit-docs-reliability-lab`
-- `orbit-docs-ai-operations`
+The CI security audit currently reports an upstream `pillow==13.0.0` CVE for which no patched release is available to the resolver. The check remains strict and is not suppressed; update the pin when the upstream fix is published.
 
 ## License and release
 
