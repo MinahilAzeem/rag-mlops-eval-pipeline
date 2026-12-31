@@ -11,7 +11,7 @@ def track_run(name: str, params: dict, metrics: dict, report: dict, artifact_dir
     artifact_dir.mkdir(parents=True, exist_ok=True)
     report_path = artifact_dir / f"{name}_report.json"
     report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
-    mlflow.set_experiment("orbit-docs-module9")
+    mlflow.set_experiment("orbit-docs-mlops")
     with mlflow.start_run(run_name=name) as run:
         mlflow.log_params(params)
         mlflow.log_metrics({k: float(v) for k, v in metrics.items() if isinstance(v, (int, float))})

@@ -3,7 +3,7 @@
     "requests": 30,
     "errors": 4,
     "error_rate": 0.13333333333333333,
-    "p95_latency_ms": 29.723,
+    "p95_latency_ms": 10.643,
     "status_counts": {
       "201": 26,
       "422": 4

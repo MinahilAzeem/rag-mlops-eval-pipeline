@@ -36,7 +36,6 @@ def psi(expected: list[float], actual: list[float], bins: int = 5) -> float:
     lo, hi = min(expected + actual), max(expected + actual)
     if lo == hi:
         return 0.0
-    edges = [lo + (hi - lo) * i / bins for i in range(bins + 1)]
     def counts(values):
         result = [0] * bins
         for value in values:

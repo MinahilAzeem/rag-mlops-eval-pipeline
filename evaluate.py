@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 
 from aiapi.config import get_settings
-from aiapi.providers import MockProvider
 from orbitops.evaluation import evaluate_cases, gate_check, load_cases
 from aiapi.retrieval import load_passages, search
 
@@ -22,7 +21,7 @@ def main() -> int:
     settings = get_settings()
     if args.candidate:
         settings = settings.model_copy(update={"llm_provider": "candidate", "model_version": "mock-candidate-v2",
-                                               "code_version": "module9-candidate-v1.1.0"})
+                                               "code_version": "candidate-v1.1.0"})
     passages = load_passages(settings.docs_dir)
     provider = __import__("aiapi.providers", fromlist=["build_provider"]).build_provider(settings)
     def answer(question: str) -> str:

@@ -13,7 +13,7 @@ class Settings(BaseSettings):
     model_version: str = "mock-model-v1"
     prompt_version: str = "orbit-prompt-v1"
     dataset_version: str = "orbit-docs-v1"
-    code_version: str = "module9-baseline-v1.0.0"
+    code_version: str = "baseline-v1.0.0"
     llm_provider: str = "local"  # local (offline mock) | azure | openai
 
     database_url: str = f"sqlite:///{BASE_DIR / 'data' / 'app.db'}"  # where the data lives

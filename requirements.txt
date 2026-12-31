@@ -7,6 +7,7 @@ python-multipart==0.0.36
 PyJWT==2.15.1
 httpx==0.29.0
 pytest==9.2.0
+ruff==0.14.10
 # openai>=1.40   # only needed when LLM_PROVIDER=azure
 mlflow==3.19.0
 pandas==3.1.2

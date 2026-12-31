@@ -16,13 +16,13 @@ def main() -> int:
     if candidate["passed"]:
         raise SystemExit("Rollback demo requires a failed candidate gate")
     app = create_app(Settings(database_url="sqlite://", upload_dir=root / "data" / "rollback_uploads",
-                              code_version="module9-baseline-v1.0.0"))
+                              code_version="baseline-v1.0.0"))
     with TestClient(app) as client:
         health = client.get("/health")
         answer = client.post("/v1/questions", json={"text": "How many days of paid annual leave?"},
                              headers={"X-API-Key": "demo-key-123"})
         version = client.get("/v1/version")
-    report = {"candidate_gate_passed": False, "rollback_target": "module9-baseline-v1.0.0",
+    report = {"candidate_gate_passed": False, "rollback_target": "baseline-v1.0.0",
               "active_code_version": version.json()["code_version"], "health_status": health.status_code,
               "recovery_answer_status": answer.status_code, "recovered": health.status_code == 200 and answer.status_code == 201}
     (root / "reports" / "rollback_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")

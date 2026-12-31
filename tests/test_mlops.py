@@ -1,4 +1,4 @@
-"""Focused Module 9 tests for gate, telemetry, and drift behavior."""
+"""Focused MLOps tests for gate, telemetry, and drift behavior."""
 from orbitops.evaluation import gate_check
 from orbitops.monitoring import alert, percentile, psi
 

@@ -1,4 +1,4 @@
-name: module9-quality
+name: orbit-docs-quality
 on:
   push:
   pull_request:
@@ -11,15 +11,17 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+      - name: Ruff lint
+        run: python -m ruff check .
       - name: Complete test suite
         run: python -m pytest
       - name: Evaluation gate
-        run: python evaluate_module9.py --out reports/evaluation.json
+        run: python evaluate.py --out reports/evaluation.json
       - name: Upload reports
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: module9-reports
+          name: orbit-docs-reports
           path: reports/
       - name: Dependency vulnerability check
         run: pip install pip-audit && pip-audit

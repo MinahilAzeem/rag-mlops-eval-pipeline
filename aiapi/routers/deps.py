@@ -4,7 +4,7 @@ from sqlmodel import Session
 
 from ..config import Settings
 from ..db import get_session
-from ..providers import Provider, build_provider
+from ..providers import Provider
 from ..repo import Repo
 
 

@@ -1,7 +1,7 @@
 {
   "candidate_gate_passed": false,
-  "rollback_target": "module9-baseline-v1.0.0",
-  "active_code_version": "module9-baseline-v1.0.0",
+  "rollback_target": "baseline-v1.0.0",
+  "active_code_version": "baseline-v1.0.0",
   "health_status": 200,
   "recovery_answer_status": 201,
   "recovered": true

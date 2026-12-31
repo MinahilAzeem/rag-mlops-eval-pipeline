@@ -12,16 +12,19 @@ from orbitops.tracking import track_run
 
 def run_variant(root: Path, candidate: bool) -> tuple[dict, str]:
     report = root / "reports" / ("candidate.json" if candidate else "baseline.json")
-    command = [sys.executable, "evaluate_module9.py", "--out", str(report.relative_to(root))]
+    command = [sys.executable, "evaluate.py", "--out", str(report.relative_to(root))]
     if candidate:
         command.append("--candidate")
     result = subprocess.run(command, cwd=root, text=True, capture_output=True)
     data = json.loads(report.read_text())
     dataset_sha256 = hashlib.sha256((root / "eval" / "golden_cases.jsonl").read_bytes()).hexdigest()
-    code_files = [root / "aiapi" / "providers.py", root / "orbitops" / "evaluation.py", root / "evaluate_module9.py"]
+    code_files = [root / "aiapi" / "providers.py", root / "orbitops" / "evaluation.py", root / "evaluate.py"]
     code_sha256 = hashlib.sha256(b"".join(path.read_bytes() for path in code_files)).hexdigest()
+    git_commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, check=True,
+                                capture_output=True, text=True).stdout.strip()
     run_id = track_run("candidate" if candidate else "baseline",
                         {"code_version": "candidate-v1.1.0" if candidate else "baseline-v1.0.0",
+                         "git_commit": git_commit,
                          "dataset_version": "orbit-docs-v1", "model_version": "mock-candidate-v2" if candidate else "mock-model-v1",
                         "prompt_version": "orbit-prompt-v1", "dataset_sha256": dataset_sha256,
                         "code_sha256": code_sha256},
